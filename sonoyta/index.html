@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sonoyta Hamburguesas al Carbón — Menú Digital &amp; Pedidos por WhatsApp</title>
+<meta name="description" content="Ven y disfruta de nuestro auténtico sabor. Arma tu pedido de Sonoyta Hamburguesas al Carbón y envíalo directo por WhatsApp sin comisiones." />
+<style>
+  :root {
+    --bg: #0E0B0A;
+    --card: #191412;
+    --card-2: #221A17;
+    --border: rgba(255, 236, 214, 0.11);
+    --text: #FFFBF7;
+    --muted: #B6A9A0;
+    --accent: #F97316;
+    --amber: #FBBF24;
+    --green: #22C55E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 112px;
+    line-height: 1.45;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 290px;
+    display: flex;
+    align-items: flex-end;
+    background:
+      linear-gradient(180deg, rgba(14,11,10,0.22) 0%, rgba(14,11,10,0.72) 55%, #0E0B0A 100%),
+      url('hero.jpg') center/cover no-repeat;
+    padding: 28px 18px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner {
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(249, 115, 22, 0.2);
+    border: 1px solid rgba(249, 115, 22, 0.55);
+    color: #FDBA74; font-size: 11.5px; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+  }
+  .hero-sub {
+    font-size: 14.5px;
+    color: #E7DDD5;
+    margin-bottom: 14px;
+  }
+  .meta-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .meta-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(25, 20, 18, 0.88);
+    border: 1px solid var(--border);
+    color: #EDE4DC; font-size: 12px; font-weight: 600;
+    text-decoration: none;
+  }
+  .meta-chip:hover { border-color: var(--accent); color: var(--amber); }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 18px 16px; }
+
+  .tabs {
+    display: flex; gap: 8px; overflow-x: auto;
+    padding-bottom: 12px; margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 9px 15px; border-radius: 999px;
+    font-size: 13px; font-weight: 800;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .tab.active { background: var(--accent); color: #0E0B0A; border-color: var(--accent); }
+
+  /* Featured Interactive Combinada Builder */
+  .combo-card {
+    background: linear-gradient(145deg, rgba(249,115,22,0.14), rgba(25,20,18,0.96));
+    border: 1.5px solid rgba(249,115,22,0.55);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .combo-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .combo-kicker {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    color: var(--amber); text-transform: uppercase;
+  }
+  .combo-card h2 { font-size: 18px; font-weight: 900; margin-top: 2px; }
+  .combo-price {
+    font-size: 18px; font-weight: 900; color: var(--accent);
+    white-space: nowrap;
+  }
+  .combo-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .ing-grid {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+  }
+  .ing-chip {
+    padding: 7px 12px; border-radius: 999px;
+    background: #0E0B0A; border: 1px solid var(--border);
+    color: #E7DDD5; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.12s ease;
+  }
+  .ing-chip.selected {
+    background: var(--accent); color: #0E0B0A; border-color: var(--accent);
+  }
+  .btn-combo {
+    width: 100%; padding: 12px 16px; border-radius: 12px; border: none;
+    background: var(--accent); color: #0E0B0A;
+    font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  .btn-combo:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .sec-label {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--amber);
+    margin: 18px 0 10px;
+  }
+
+  .menu-list { display: flex; flex-direction: column; gap: 11px; }
+  .item {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 15px;
+  }
+  .item-info h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 3px; }
+  .item-info p { font-size: 12.8px; color: var(--muted); margin-bottom: 6px; }
+  .price { font-size: 15px; font-weight: 900; color: var(--accent); }
+
+  .qty-box {
+    display: flex; align-items: center; gap: 9px;
+    background: #0E0B0A; border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 6px; flex-shrink: 0;
+  }
+  .qty-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: none;
+    background: rgba(249, 115, 22, 0.16); color: var(--accent);
+    font-size: 18px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn.add { background: var(--accent); color: #0E0B0A; }
+  .qty-num { font-size: 14px; font-weight: 800; min-width: 18px; text-align: center; }
+
+  /* Cart Items Summary */
+  .cart-summary {
+    margin-top: 20px; background: var(--card-2); border: 1px solid rgba(34,197,94,0.35);
+    border-radius: 16px; padding: 15px; display: none;
+  }
+  .cart-summary h3 { font-size: 14px; color: #4ADE80; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .cart-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13.5px; gap: 8px;
+  }
+  .cart-row:last-child { border-bottom: none; }
+  .cart-del {
+    background: transparent; border: none; color: #F87171; cursor: pointer; font-weight: 800; padding: 2px 6px;
+  }
+
+  /* Order Details Form */
+  .order-card {
+    margin-top: 20px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px;
+  }
+  .order-card h2 {
+    font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--amber); margin-bottom: 12px;
+  }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    background: #0E0B0A; border: 1px solid var(--border);
+    color: var(--text); font-size: 14px;
+  }
+
+  .cart-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(14, 11, 10, 0.95);
+    border-top: 1px solid var(--border);
+    padding: 13px 16px;
+    backdrop-filter: blur(12px);
+    z-index: 30;
+  }
+  .cart-inner {
+    max-width: 640px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .cart-total span { display: block; font-size: 12px; color: var(--muted); }
+  .cart-total strong { font-size: 20px; font-weight: 900; color: var(--text); }
+  .btn-wa {
+    background: var(--green); color: #052E16; border: none;
+    border-radius: 12px; padding: 13px 18px; font-size: 14.5px; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-wa:disabled { opacity: 0.4; cursor: not-allowed; }
+  .footer-note {
+    text-align: center; font-size: 11.5px; color: #78716C; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">🔥 Al Carbón · Pedido Directo sin Comisiones</div>
+    <h1>Sonoyta Hamburguesas al Carbón</h1>
+    <p class="hero-sub">Ven y disfruta de nuestro auténtico sabor. Arma tu pedido en segundos y envíalo listo a nuestro WhatsApp.</p>
+    <div class="meta-row">
+      <a class="meta-chip" href="https://maps.google.com/?q=Av.+Tlahuac+5662,+San+Lorenzo+Tezonco,+Iztapalapa,+09840+CDMX" target="_blank" rel="noopener">📍 Av. Tláhuac 5662, San Lorenzo Tezonco</a>
+      <a class="meta-chip" href="tel:5534032181">📞 55 3403 2181</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" id="cat-tabs"></div>
+
+  <!-- Interactive Combinada Builder -->
+  <section class="combo-card" id="combinada-section">
+    <div class="combo-top">
+      <div>
+        <div class="combo-kicker">⭐ Favorita · Ármala a tu gusto</div>
+        <h2>Hamburguesa Combinada</h2>
+      </div>
+      <div class="combo-price">$80 MXN</div>
+    </div>
+    <p class="combo-desc">Carne al carbón + <strong>2 ingredientes a elegir</strong>. Toca tus 2 favoritos:</p>
+    <div class="ing-grid" id="ing-grid"></div>
+    <button class="btn-combo" id="btn-add-combo" disabled onclick="addCombinada()">
+      Elige 2 ingredientes para agregar ($80)
+    </button>
+  </section>
+
+  <div id="menu-container"></div>
+
+  <!-- Active Cart Preview -->
+  <section class="cart-summary" id="cart-summary">
+    <h3>Tu pedido actual</h3>
+    <div id="cart-rows"></div>
+  </section>
+
+  <!-- Customer Details -->
+  <section class="order-card">
+    <h2>Datos para tu pedido</h2>
+    <div class="field">
+      <label for="cust-name">Tu nombre</label>
+      <input id="cust-name" type="text" placeholder="Ej. Luis Hernández" />
+    </div>
+    <div class="field">
+      <label for="cust-mode">¿Cómo recibes tu pedido?</label>
+      <select id="cust-mode">
+        <option value="Pasar a recoger en sucursal (Av. Tláhuac 5662)">Pasar a recoger en sucursal</option>
+        <option value="Envío a domicilio">Envío a domicilio</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cust-notes">Indicaciones / Dirección (ej. sin cebolla, con jalapeño)</label>
+      <input id="cust-notes" type="text" placeholder="Opcional: dirección o notas para la parrilla" />
+    </div>
+    <div class="field">
+      <label for="cust-pay">Forma de pago</label>
+      <select id="cust-pay">
+        <option value="Efectivo">Efectivo</option>
+        <option value="Transferencia">Transferencia</option>
+        <option value="Tarjeta">Tarjeta</option>
+      </select>
+    </div>
+  </section>
+
+  <p class="footer-note">Sonoyta Hamburguesas al Carbón · Av. Tláhuac 5662, Iztapalapa, CDMX<br/>Demo interactiva lista para actualizar precios, horarios y platillos extra.</p>
+</main>
+
+<div class="cart-bar">
+  <div class="cart-inner">
+    <div class="cart-total">
+      <span id="cart-count">0 hamburguesas</span>
+      <strong id="cart-sum">$0 MXN</strong>
+    </div>
+    <button class="btn-wa" id="btn-order" disabled onclick="sendWhatsApp()">
+      Enviar pedido por WhatsApp →
+    </button>
+  </div>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "5215534032181"; // 55 3403 2181 (CDMX)
+  const INGREDIENTS = [
+    "Piña", "Jamón", "Quesillo", "Tocino",
+    "Queso Manchego", "Queso Chihuahua", "Champiñones"
+  ];
+
+  const MENU = [
+    // Hamburguesas de Pollo (precios exactos de su carta)
+    { id: "p1", cat: "Hamburguesas de Pollo", name: "Hamburguesa de Pollo", desc: "Pollo a la parrilla y queso amarillo.", price: 65 },
+    { id: "p2", cat: "Hamburguesas de Pollo", name: "Hamburguesa Hawaiana (Pollo)", desc: "Pollo, jamón, piña asada, quesillo y queso amarillo.", price: 85 },
+    { id: "p3", cat: "Hamburguesas de Pollo", name: "Hamburguesa Norteña (Pollo)", desc: "Pollo, queso amarillo, jamón, piña, quesillo y tocino crujiente.", price: 95 },
+
+    // Hamburguesas Sencillas (Res al Carbón)
+    { id: "s1", cat: "Hamburguesas Sencillas", name: "Carne y Queso Amarillo", desc: "Carne 100% al carbón con queso amarillo derretido.", price: 70 },
+    { id: "s2", cat: "Hamburguesas Sencillas", name: "Carne y Tocino", desc: "Carne al carbón con tocino dorado.", price: 70 },
+    { id: "s3", cat: "Hamburguesas Sencillas", name: "Carne y Piña", desc: "Carne al carbón con rodaja de piña asada.", price: 70 },
+    { id: "s4", cat: "Hamburguesas Sencillas", name: "Carne y Jamón", desc: "Carne al carbón con jamón a la plancha.", price: 70 },
+    { id: "s5", cat: "Hamburguesas Sencillas", name: "Carne y Quesillo", desc: "Carne al carbón con abundante quesillo fundido.", price: 70 },
+    { id: "s6", cat: "Hamburguesas Sencillas", name: "Carne y Queso Manchego", desc: "Carne al carbón con queso manchego gratinado.", price: 70 },
+    { id: "s7", cat: "Hamburguesas Sencillas", name: "Carne y Queso Chihuahua", desc: "Carne al carbón con queso Chihuahua fundido.", price: 70 },
+    { id: "s8", cat: "Hamburguesas Sencillas", name: "Carne y Champiñones", desc: "Carne al carbón con champiñones sazonados.", price: 70 }
+  ];
+
+  // Cart maps key -> { name, price, qty }
+  const cart = {};
+  let selectedIngs = [];
+  let activeCat = "Todos";
+  const categories = ["Todos", "Hamburguesas de Pollo", "Hamburguesas Sencillas"];
+
+  function renderTabs() {
+    document.getElementById("cat-tabs").innerHTML = categories.map(c =>
+      `<button class="tab ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+    ).join("");
+  }
+
+  function setCat(c) {
+    activeCat = c;
+    renderTabs();
+    renderMenu();
+  }
+
+  function renderIngredients() {
+    document.getElementById("ing-grid").innerHTML = INGREDIENTS.map(ing => {
+      const sel = selectedIngs.includes(ing);
+      return `<button type="button" class="ing-chip ${sel ? 'selected' : ''}" onclick="toggleIng('${ing}')">${sel ? '✓ ' : ''}${ing}</button>`;
+    }).join("");
+    const btn = document.getElementById("btn-add-combo");
+    if (selectedIngs.length === 2) {
+      btn.disabled = false;
+      btn.textContent = `+ Agregar Combinada (${selectedIngs.join(" + ")}) — $80`;
+    } else {
+      btn.disabled = true;
+      btn.textContent = `Elige ${2 - selectedIngs.length} ingrediente${selectedIngs.length === 1 ? '' : 's'} más ($80)`;
+    }
+  }
+
+  function toggleIng(ing) {
+    if (selectedIngs.includes(ing)) {
+      selectedIngs = selectedIngs.filter(i => i !== ing);
+    } else {
+      if (selectedIngs.length >= 2) selectedIngs.shift();
+      selectedIngs.push(ing);
+    }
+    renderIngredients();
+  }
+
+  function addCombinada() {
+    if (selectedIngs.length !== 2) return;
+    const label = `Hamburguesa Combinada (${selectedIngs.join(" + ")})`;
+    const key = "combo_" + selectedIngs.slice().sort().join("_");
+    if (!cart[key]) cart[key] = { name: label, price: 80, qty: 0 };
+    cart[key].qty += 1;
+    selectedIngs = [];
+    renderIngredients();
+    renderCart();
+  }
+
+  function changeQty(id, delta) {
+    const item = MENU.find(m => m.id === id);
+    if (!item) return;
+    if (!cart[id]) cart[id] = { name: item.name, price: item.price, qty: 0 };
+    cart[id].qty = Math.max(0, cart[id].qty + delta);
+    if (cart[id].qty === 0) delete cart[id];
+    renderMenu();
+    renderCart();
+  }
+
+  function removeKey(key) {
+    delete cart[key];
+    renderMenu();
+    renderCart();
+  }
+
+  function renderMenu() {
+    const container = document.getElementById("menu-container");
+    const groups = activeCat === "Todos"
+      ? ["Hamburguesas de Pollo", "Hamburguesas Sencillas"]
+      : [activeCat];
+
+    container.innerHTML = groups.map(grp => {
+      const items = MENU.filter(m => m.cat === grp);
+      return `
+        <div class="sec-label">${grp}</div>
+        <div class="menu-list">
+          ${items.map(m => {
+            const q = cart[m.id]?.qty || 0;
+            return `
+              <div class="item">
+                <div class="item-info">
+                  <h3>${m.name}</h3>
+                  <p>${m.desc}</p>
+                  <div class="price">$${m.price} MXN</div>
+                </div>
+                <div class="qty-box">
+                  <button class="qty-btn" type="button" onclick="changeQty('${m.id}', -1)">−</button>
+                  <span class="qty-num">${q}</span>
+                  <button class="qty-btn add" type="button" onclick="changeQty('${m.id}', 1)">+</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderCart() {
+    const entries = Object.entries(cart);
+    let count = 0, total = 0;
+    for (const [, v] of entries) { count += v.qty; total += v.price * v.qty; }
+
+    document.getElementById("cart-count").textContent = `${count} ${count === 1 ? 'producto' : 'productos'}`;
+    document.getElementById("cart-sum").textContent = `$${total.toLocaleString()} MXN`;
+    document.getElementById("btn-order").disabled = count === 0;
+
+    const summary = document.getElementById("cart-summary");
+    if (entries.length === 0) {
+      summary.style.display = "none";
+    } else {
+      summary.style.display = "block";
+      document.getElementById("cart-rows").innerHTML = entries.map(([k, v]) => `
+        <div class="cart-row">
+          <span><strong>${v.qty}x</strong> ${v.name}</span>
+          <span>$${(v.price * v.qty).toLocaleString()} <button class="cart-del" onclick="removeKey('${k}')" title="Quitar">✕</button></span>
+        </div>
+      `).join("");
+    }
+  }
+
+  function sendWhatsApp() {
+    const name = document.getElementById("cust-name").value.trim() || "Cliente";
+    const mode = document.getElementById("cust-mode").value;
+    const notes = document.getElementById("cust-notes").value.trim();
+    const pay = document.getElementById("cust-pay").value;
+
+    let lines = ["Hola *Sonoyta Hamburguesas al Carbón*, quiero hacer este pedido:"];
+    let total = 0;
+    for (const [, v] of Object.entries(cart)) {
+      lines.push(`• ${v.qty}x ${v.name} ($${v.price * v.qty} MXN)`);
+      total += v.price * v.qty;
+    }
+    lines.push("");
+    lines.push(`*Total estimado:* $${total.toLocaleString()} MXN`);
+    lines.push(`*Nombre:* ${name}`);
+    lines.push(`*Entrega:* ${mode}`);
+    if (notes) lines.push(`*Notas / Dirección:* ${notes}`);
+    lines.push(`*Pago:* ${pay}`);
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+  }
+
+  renderTabs();
+  renderIngredients();
+  renderMenu();
+  renderCart();
+</script>
+</body>
+</html>
